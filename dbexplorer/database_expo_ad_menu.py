@@ -1,0 +1,64 @@
+import sys
+from PyQt6.QtWidgets import QApplication, QMainWindow, QSplitter, QTreeView, QTableView, QLineEdit,QTextEdit, QVBoxLayout, QWidget
+from PyQt6.QtGui import QIcon
+from PyQt6.QtCore import  Qt
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("Database Explorer - For Personal (Non-Commercial) Use Only!")
+        self.setWindowIcon(QIcon("assets/dfsql_icon.png"))
+        self.setGeometry(100, 100, 900, 450)
+        
+       
+        self.status = self.statusBar()
+       
+        # Create main widgets
+        self.tree_view = QTreeView()
+        self.query_input = QLineEdit()
+        self.query_input.setText("https://fa-euth-dev58-saasfademo1.ds-fa.oraclepdemos.com")
+        self.query_input.setReadOnly(True)
+        self.querytext_input = QTextEdit()
+        self.result_table = QTableView()
+        
+        # Setup main layout
+        splitter = QSplitter(Qt.Orientation.Horizontal)
+        
+        # Left panel (1/4 width)
+        left_panel = QWidget()
+        left_layout = QVBoxLayout(left_panel)
+        left_layout.addWidget(self.tree_view)
+        splitter.addWidget(left_panel)
+        
+        # Right panel (3/4 width)
+        right_panel = QWidget()
+        right_layout = QVBoxLayout(right_panel)
+        right_layout.addWidget(self.query_input)
+        right_layout.addWidget(self.querytext_input)
+        right_layout.addWidget(self.result_table)
+        splitter.addWidget(right_panel)
+        
+        splitter.setSizes([300, 900])
+        self.setCentralWidget(splitter)
+
+
+        self._create_menu()
+    
+
+    def _create_menu(self):
+        menubar = self.menuBar()
+        file_menu = menubar.addMenu("&File")
+        #file_menu.addAction(self.exit_action)
+        
+        actions_menu = menubar.addMenu("&Edit")
+        #actions_menu.addAction(self.execute_action)
+        
+        about_menu = menubar.addMenu("&View")
+        #about_menu.addAction(self.about_action)
+
+        self.setGeometry(100, 100, 900, 450)
+        
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    window = MainWindow()
+    window.show()
+    sys.exit(app.exec())
